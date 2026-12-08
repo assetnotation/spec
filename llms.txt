@@ -17,7 +17,7 @@
 
 ## Proposals
 
-- [Proposals](https://assetnotation.org/proposals/README.html): how a change to the notation is proposed and decided
+- [Proposals](https://assetnotation.org/proposals/): how a change to the notation is proposed and decided
 
 ## Optional
 

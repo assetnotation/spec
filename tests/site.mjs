@@ -9,7 +9,8 @@ const fautes = [];
 const llms = lire('llms.txt');
 if (!llms.startsWith('# Asset Notation\n')) fautes.push('llms.txt: missing title');
 for (const [, chemin] of llms.matchAll(/\]\(https:\/\/assetnotation\.org\/([^)]+)\)/g)) {
-  const source = chemin.replace(/\.html$/, '.md');
+  if (/README\.html$/.test(chemin)) fautes.push(`llms.txt: ${chemin} is served as index.html`);
+  const source = chemin.endsWith('/') ? `${chemin}README.md` : chemin.replace(/\.html$/, '.md');
   if (!existsSync(new URL(source, racine))) fautes.push(`llms.txt: ${chemin} has no source file`);
 }
 if (!/^\s+- jekyll-sitemap$/m.test(lire('_config.yml'))) fautes.push('_config.yml: jekyll-sitemap is off');
