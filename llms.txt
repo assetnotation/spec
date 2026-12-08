@@ -1,0 +1,26 @@
+# Asset Notation
+
+> An open, portable JSON notation for the assets and liabilities of a person or a household over time. One generic entity, the Holding, covers every asset and liability; each value is time-stamped and names its source; net worth is derived from the facts. Licensed under Apache-2.0. Current version: 0.5.0 (before 1.0).
+
+## Specification
+
+- [Asset Notation 0.5.0](https://assetnotation.org/versions/0.5.0.html): the normative specification
+- [JSON Schema 0.5.0](https://assetnotation.org/schema/0.5.0/asset-notation.schema.json): validates a document
+- [Conformance cases 0.5.0](https://assetnotation.org/tests/conformance/0.5.0.json): language-neutral tests for an implementation
+- [Changelog](https://assetnotation.org/CHANGELOG.html): what changed between versions
+
+## Examples
+
+- [Minimal document](https://assetnotation.org/examples/minimal.json)
+- [Household](https://assetnotation.org/examples/household.json)
+- [Brokerage](https://assetnotation.org/examples/brokerage.json)
+
+## Proposals
+
+- [Proposals](https://assetnotation.org/proposals/): how a change to the notation is proposed and decided
+
+## Optional
+
+- [Previous versions](https://github.com/assetnotation/spec/tree/main/versions)
+- [Source repository](https://github.com/assetnotation/spec)
+- [Governance](https://assetnotation.org/GOVERNANCE.html)
