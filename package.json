@@ -21,7 +21,8 @@
     "test": "node tests/validate.mjs",
     "lint:md": "node tests/lint-md.mjs",
     "lint": "npm run lint:md",
-    "check": "npm run lint && npm run validate",
+    "site": "node tests/site.mjs",
+    "check": "npm run lint && npm run validate && npm run site",
     "gate": "npm run check"
   },
   "devDependencies": {

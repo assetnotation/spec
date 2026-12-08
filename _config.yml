@@ -1,0 +1,4 @@
+# GitHub Pages builds assetnotation.org from this branch.
+# jekyll-sitemap writes sitemap.xml and a robots.txt that points to it.
+plugins:
+  - jekyll-sitemap
