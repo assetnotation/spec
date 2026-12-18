@@ -107,7 +107,8 @@ function ownershipOverlaps(doc) {
   const rows = new Map();
   for (const o of doc.ownership ?? []) {
     if (typeof o?.subjectId !== "string" || typeof o.holdingId !== "string") continue;
-    const key = `${o.subjectId}\u0000${o.holdingId}`;
+    // JSON, not a separator: an id may hold any character, the separator too.
+    const key = JSON.stringify([o.subjectId, o.holdingId]);
     rows.set(key, [...(rows.get(key) ?? []), o]);
   }
   const errors = [];

@@ -1251,6 +1251,53 @@
       }
     },
     {
+      "name": "ownership rows of two pairs whose ids share a joined spelling",
+      "section": "5.7",
+      "valid": true,
+      "document": {
+        "assetnotation": "0.5.0",
+        "generatedAt": "2026-07-08T09:00:00Z",
+        "holdings": [
+          {
+            "id": "c",
+            "kind": "checking",
+            "nature": "asset",
+            "currency": "EUR"
+          },
+          {
+            "id": "b\u0000c",
+            "kind": "checking",
+            "nature": "asset",
+            "currency": "EUR"
+          }
+        ],
+        "subjects": [
+          {
+            "id": "a\u0000b",
+            "type": "person"
+          },
+          {
+            "id": "a",
+            "type": "person"
+          }
+        ],
+        "ownership": [
+          {
+            "subjectId": "a\u0000b",
+            "holdingId": "c",
+            "share": "1",
+            "from": "2026-01-01"
+          },
+          {
+            "subjectId": "a",
+            "holdingId": "b\u0000c",
+            "share": "1",
+            "from": "2026-01-01"
+          }
+        ]
+      }
+    },
+    {
       "name": "parent chain that loops",
       "section": "4",
       "valid": false,
