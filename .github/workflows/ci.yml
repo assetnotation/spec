@@ -24,6 +24,8 @@ jobs:
         run: npm run lint:md
       - name: Validate examples against the schema
         run: npm run validate
+      - name: Check the published site links
+        run: npm run site
 
       # Audited without --omit=dev: this repository declares no runtime
       # dependencies at all, so an audit that skipped dev ones would look at
