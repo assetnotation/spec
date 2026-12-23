@@ -65,7 +65,7 @@
       "name": "US Tech Corp",
       "kind": "security",
       "ids": {
-        "isin": "US0000000000",
+        "isin": "US0000000002",
         "ticker": "TECH",
         "mic": "XNAS"
       },
