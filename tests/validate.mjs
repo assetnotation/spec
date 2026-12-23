@@ -147,6 +147,17 @@ function validateDocument(doc) {
   return { entry, schemaErrors, ...checkIntegrity(doc, majorMinor) };
 }
 
+// ISO 6166: letters count as 10 to 35, then the digits pass the Luhn check. The
+// format leaves this check to consumers; the examples it prints must pass it.
+function isinComputes(isin) {
+  const digits = [...isin].map((c) => parseInt(c, 36)).join("");
+  const sum = [...digits].reverse().reduce((total, c, i) => {
+    const n = Number(c) * (i % 2 ? 2 : 1);
+    return total + (n > 9 ? n - 9 : n);
+  }, 0);
+  return sum % 10 === 0;
+}
+
 const examplesDir = join(root, "examples");
 const files = readdirSync(examplesDir).filter((f) => f.endsWith(".json")).sort();
 
@@ -154,6 +165,9 @@ let failures = 0;
 for (const file of files) {
   const doc = JSON.parse(readFileSync(join(examplesDir, file), "utf8"));
   const { entry, schemaErrors, errors, notes } = validateDocument(doc);
+  for (const { ids } of doc.instruments ?? []) {
+    if (ids?.isin && !isinComputes(ids.isin)) errors.push(`ISIN ${ids.isin} has a wrong check digit`);
+  }
   if (!entry) {
     failures += 1;
     console.error(`FAIL  ${file}`);

@@ -12,6 +12,9 @@ minor versions may introduce breaking changes).
 - The reference validator no longer reads a liability valued at `"-0"` or
   `"-0.00"` as negative: it is zero, which section 5.3 allows. Two conformance
   cases hold it.
+- The ISIN of the invented security in `examples/brokerage.json` carries a check
+  digit that computes, as ISO 6166 asks. A consumer that verifies the digit
+  would refuse the example.
 
 ## [0.5.1] - 2026-10-25
 
